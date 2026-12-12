@@ -1,0 +1,48 @@
+{
+  "host": "127.0.0.1",
+  "control_port": 17900,
+  "poll_interval_s": 0.5,
+  "release_timeout_s": 300.0,
+  "startup_timeout_s": 180.0,
+  "comfyui_prompt_grace_s": 1.5,
+  "apps": {
+    "strata": {
+      "front_port": 8080,
+      "backend_port": 18080,
+      "exe": "C:\\path\\to\\Strata\\bin\\strata.cmd",
+      "auto_start_cmd": [
+        "cmd.exe",
+        "/c",
+        "C:\\path\\to\\Strata\\bin\\strata.cmd",
+        "serve",
+        "--config",
+        "C:\\path\\to\\Strata\\launch\\model-config.json",
+        "--port",
+        "18080"
+      ],
+      "release_mode": "strata_unload"
+    },
+    "comfyui": {
+      "front_port": 8188,
+      "backend_port": 18188,
+      "cwd": "C:\\path\\to\\ComfyUI_windows_portable",
+      "auto_start_cmd": [
+        "C:\\path\\to\\ComfyUI_windows_portable\\python_embeded\\python.exe",
+        "-s",
+        "ComfyUI\\main.py",
+        "--windows-standalone-build",
+        "--listen",
+        "127.0.0.1",
+        "--port",
+        "18188"
+      ],
+      "release_mode": "comfyui_free"
+    },
+    "acemusic": {
+      "front_port": 23765,
+      "backend_port": 12376,
+      "exe": "C:\\path\\to\\ace_music\\acemusic.exe",
+      "release_mode": "acemusic_stop"
+    }
+  }
+}
